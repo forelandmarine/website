@@ -5,7 +5,7 @@ LinkedIn long-form article. Publish from: Jack MacNally, Director, Foreland Mari
 
 At the Superyacht Summit Türkiye in Istanbul last month, two captains asked in a breakout session, separately and in much the same words, whether AI agents could be used on board without exposing the yacht to security risks. Both had owners who had read about the technology and crew who were already using ChatGPT and Claude on their own phones, and they were understandably concerned about a data breach.
 
-My answer, having looked at it properly since, is that a yacht is safer with an AI agent of its own on board than without one. The crew are using these tools already, on personal accounts and on servers the yacht has no say over. A local agent, running on a machine in the yacht's own rack and fenced in by the controls set out below, gives them a better tool than the phone in their pocket and keeps the records aboard. It also adds value to the vessel, which the owner will see at the next survey, the next warranty claim and the eventual sale. None of this argues for putting AI anywhere near the helm or the machinery controls; that line is drawn later and drawn firmly.
+My answer, having looked at it properly since, is that a yacht is safer with an AI agent of its own on board than without one. The crew are using these tools already, on personal accounts and on servers the yacht has no say over. A local agent, running on a machine in the yacht's own rack and fenced in by the controls set out below, gives them a better tool than the phone in their pocket and keeps the records aboard. It also adds value to the vessel, which the owner will see at the next survey, the next warranty claim and the eventual sale, and on the figures set out below it costs less than the alternatives. None of this argues for putting AI anywhere near the helm or the machinery controls; that line is drawn later and drawn firmly.
 
 
 Why the concern is well founded
@@ -58,6 +58,17 @@ Every part number is still checked against the maker's documents before an order
 Database analysis follows the same pattern. Asked to compare fuel burn per nautical mile across the last two seasons against the hull cleaning dates, the agent will return a table and a chart from the yacht's own records within a few minutes. The engineer then checks it. That is of use to a captain preparing for a budget meeting and to an owner asking why the fuel bill rose.
 
 
+The economic case
+
+The hardware is the smallest number in the calculation. Apple lists the M5 Max Mac Studio from GBP 2,499 in the UK before the memory upgrade, and a 128GB machine, with a second held aboard as a spare, should come to well under GBP 10,000. Annual running costs for a yacht are commonly put at 10 to 15% of its value by brokers and the trade press, and against that budget the machine barely registers.
+
+The comparison with cloud services is straightforward. OpenAI lists ChatGPT Business at USD 25 per user per month, or USD 20 billed annually, so a crew of 12 would pay between USD 2,880 and 3,600 a year. That buys a chat service that sends the yacht's data ashore and cannot see its records unless they are uploaded. Over the three or four years one would expect from the hardware, the local machine costs less, and it keeps working when the satellite link does not.
+
+Crew time is the larger figure. YPI Crew's 2026 salary guide puts a chief engineer on a 40 to 50 metre yacht at EUR 6,500 to 8,000 a month, and on a two-to-two rotation the yacht pays two salaries for one post. Suppose the agent returns five hours of a 50-hour week through the searching, cross-referencing and report drafting described above. That time is worth roughly EUR 15,600 to 19,200 a year on engineering salaries alone, before the same arithmetic is applied to the captain, the chief officer and the purser. That figure is an illustration rather than a measurement, and the trial described below is the place to measure it properly.
+
+The returns that matter most are harder to price in advance. A wrong part number discovered when the box is opened at anchor costs a second shipment, usually by courier, and the days the job waits for it. A rising exhaust temperature caught two months early turns an unplanned failure into a planned repair at the next port, and on a charter yacht the difference may be a cancelled week. Maintenance alone is commonly estimated at 5 to 10% of a yacht's original price each year, so a small reduction in unplanned work and duplicate ordering would be expected to cover the cost of the machine within the first season. At sale, a complete maintenance history supports the asking price rather than being discounted against it.
+
+
 Controls before anything is switched on
 
 The security researcher Simon Willison has described the combination to avoid as a "lethal trifecta": an agent that holds private data, reads content from outside, and is able to send information out. Any two of the three can be managed; all three together is how data leaves the vessel. Most of the controls below exist to keep that combination from forming. OWASP's Top 10 for Agentic Applications, published on 9 December 2025, sets out the broader principle as "least agency", meaning the smallest degree of autonomy the task requires. The controls I would expect are as follows;
@@ -87,9 +98,9 @@ How to begin
 
 I would start with one task and one person. The spares requisition with the chief engineer suits a first trial, because the data is already on board, the benefit is visible within a fortnight, and the output is a draft that someone already checks.
 
-The trial runs alongside the existing method for a month, and the two are compared. The next task, usually the logbooks or the APA, is added only once the first has settled. The permissions for each are recorded so that the captain can show the owner's office and the management company exactly what the system can and cannot reach.
+The trial runs alongside the existing method for a month, and the two are compared, with the hours spent on each recorded so that the economic case rests on the yacht's own figures. The next task, usually the logbooks or the APA, is added only once the first has settled. The permissions for each are recorded so that the captain can show the owner's office and the management company exactly what the system can and cannot reach.
 
-The hardware is a modest line in a yacht's annual budget. Most of the effort goes into setting up the connectors, cleaning the PMS and inventory data so that the agent is reading accurate records, and agreeing the approval rules with the captain and the owner's office before anything goes live.
+Beyond the hardware, most of the effort goes into setting up the connectors, cleaning the PMS and inventory data so that the agent is reading accurate records, and agreeing the approval rules with the captain and the owner's office before anything goes live.
 
 
 What it will not do
