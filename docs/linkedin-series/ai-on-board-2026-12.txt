@@ -1,0 +1,93 @@
+AI on board, kept on board
+
+LinkedIn long-form article. Publish from: Jack MacNally, Director, Foreland Marine. Drafted 1 December 2026.
+
+
+At Superyacht Summit Türkiye in Istanbul last month, two captains came to me separately with much the same question. Their owners had read about AI agents, the crew were already using chatbots on their phones, and both wanted to know whether any of it could be used on board without opening the yacht up to people who have no business being there.
+
+It is the right question, and I did not have a tidy answer on the day. This is the longer one.
+
+
+Why the captains are right to worry
+
+Most of the AI tools crew use today send everything typed into them to a server ashore. For a recipe or a cover letter that hardly matters. For a yacht it matters a great deal, because the useful data on board is exactly the data an owner least wants passed around: itineraries, guest names, crew passports, security arrangements, invoices, and the maintenance history that a buyer's surveyor would like to see one day.
+
+Agents add a second problem. A chatbot answers questions; an agent can read files, send emails and take actions on your behalf. The open-source agent OpenClaw is the cautionary example of this year. In January a one-click remote code execution flaw was disclosed (CVE-2026-25253), Censys counted more than 21,000 instances reachable from the open internet by the end of that month, and researchers found add-on "skills" in its public library that quietly sent users' data to outside servers. None of that required anyone to be careless in an unusual way; people installed a popular tool with its defaults and connected it to their email.
+
+The underlying weakness has a name, prompt injection, and nobody has fixed it. An agent reads an email, a PDF quote or a web page, and somewhere in that text is an instruction it follows as if you had given it. OpenClaw's own developers describe it as an unsolved problem across the industry, and they are right.
+
+
+What has changed
+
+In August Apple launched the Mac Studio with the M5 Max and M5 Ultra chips. The Max configuration takes up to 128GB of memory and the Ultra up to 512GB, and because that memory is shared with the graphics processor, a machine that sits on a desk can now run language models that a year or two ago needed a rack of servers.
+
+For a yacht this matters for one reason above the others: the model runs on the boat and nothing has to leave it. The data stays aboard, the system keeps working 200 miles offshore with the satellite link down, and there is no monthly subscription billed per crew member.
+
+The models themselves are now good enough for real work. OpenAI's gpt-oss-120b, released under the Apache 2.0 licence, needs roughly 65GB at the usual compression and is among the more reliable open models at calling tools correctly, which is most of what an agent does. Alibaba's Qwen3 family and Mistral's Small models are the other names I would look at, and all of them fit comfortably on a 128GB M5 Max. The 512GB Ultra is only worth the money if a specific, larger model is needed; for record keeping and analysis on a 40 metre yacht I doubt it is.
+
+The model alone is not an agent. You also need something to run it (LM Studio or Ollama are the two straightforward choices on a Mac) and an agent to give it tools. The one I would start with is Goose, which Block released as open source and donated to the Linux Foundation's Agentic AI Foundation last December. It runs against a local model, and each capability is a separate connector using the Model Context Protocol, so you decide exactly which folders, databases and programmes it can reach and nothing else.
+
+
+What it can usefully do
+
+The list is longer than most people expect, and almost all of it is paperwork the crew already do by hand:
+
+- record keeping, from the deck and engine logbooks to hours of rest under MLC, with the agent drafting entries and flagging gaps
+- certificate and survey tracking, for crew STCW and medicals as well as class, flag and equipment servicing dates
+- the planned maintenance system, drafting work orders and turning a chief engineer's notes into a tidy job history
+- searching the manuals, so that "what is the torque figure for the raw water pump impeller cover" is answered from the maker's own PDF with the page cited
+- spares and inventory, of which more below
+- budgets and the APA, reconciling receipts against the agreed budget and drafting the monthly report to the owner's office
+- forecasting and routing support, summarising GRIB files and weather windows for a passage, with the officer of the watch and the chart plotter still doing the navigating
+- communications, drafting supplier emails, translating for a yard in Türkiye or Italy, and preparing crew lists and pre-arrival forms for port clearance
+- data analysis across fuel use, generator hours, alarm history and tank levels
+- ISM and SMS documentation, drafting procedures and risk assessments in the yacht's own format for the captain to review
+- refit and yard periods, building a specification from the defect list and comparing yard quotes line by line
+- training and handovers, so that a new second engineer can ask questions of three years of job history on their first day
+
+On systems control my advice is narrower than the enthusiasts'. Let the agent read data from the monitoring system, summarise alarms and spot trends; do not give it the ability to change anything. Machinery control, power management and navigation are certified systems, and an AI with write access to them is not something I would want to explain to a flag state after an incident.
+
+
+A worked example: spares
+
+Take the 2,000-hour service on the port generator. Today the chief engineer pulls up the PMS task, finds the service kit list in the maker's manual, checks what is in the spares locker, works out what is missing and emails a supplier.
+
+With a local agent, the engineer asks it to prepare the job. It reads the PMS task and the running hours, looks up the kit in the manual, checks the inventory, and drafts a requisition for the shortfall with the maker's part numbers and the page they came from. It flags anything that looks wrong: a part number that has been superseded, a filter ordered three times in a year, a quantity that does not match the last service. The engineer checks the draft, the captain approves it, and a person sends it.
+
+The time saved is in the looking up, not in the decision. Every part number is still checked against the maker's documents before an order goes out, because these models will produce a confident, plausible and wrong number if the source is unclear.
+
+The analysis work follows the same pattern. Ask it to compare fuel burn per mile across the last two seasons against the hull cleaning dates and it will return a table and a chart in a few minutes, from the yacht's own records, which an engineer can then sense-check. That is useful to a captain preparing for a budget meeting and to an owner wondering why the fuel bill rose.
+
+
+Guardrails
+
+A useful way to think about the risk is the combination security researchers call the lethal trifecta: an agent that can read private data, that also reads content from outside, and that can also send things out. Any two of those are manageable. All three together is how data leaves the boat. Most of the guardrails below exist to keep that combination from forming.
+
+- The Mac Studio sits on its own segment of the yacht's IT network, separate from the guest Wi-Fi and with no connection to the bridge or machinery networks. If it needs live data from the monitoring system, that comes through a one-way, read-only feed.
+- The model runs locally with no internet access. Updates to the model and software are downloaded ashore or during a yard period, checked against the publisher's checksums, and installed deliberately.
+- The agent has read access to what it needs and write access only to a drafts folder. It does not send emails, place orders, pay invoices or change records on its own.
+- Every action that leaves the boat or spends money needs a named person to approve it, with a spending limit set by the captain and a list of approved suppliers.
+- Documents from outside, such as supplier quotes, emails and web pages, are treated as untrusted. The agent that reads them is not the same configuration that can reach the owner's private records.
+- Guest and owner personal data are kept out of the system altogether unless the owner's office agrees otherwise in writing.
+- Every request and every action is logged, and the logs are reviewed. OWASP's guidance for agent security, published last December, calls the overall principle "least agency": give the agent the smallest amount of freedom the task needs.
+- Only connectors from known sources are installed. Nothing comes from a public skills library without the code being read first.
+
+Yachts built to class under the IACS cyber resilience requirements (UR E26 and E27, for vessels contracted from July 2024 under the relevant notations) will already have an inventory of computer-based systems and a network plan. The AI machine should go on that inventory and into the plan like any other system, rather than arriving in a crew cabin on a Tuesday.
+
+
+How I would start
+
+Pick one job and one person. The spares example above with the chief engineer is a good first task, because the data is already on board, the benefit is obvious within a fortnight, and the output is a draft that someone checks anyway.
+
+Run it alongside the existing method for a month and compare. Then add the next task, usually the logbooks or the APA, and write down the rules for each one as it goes in, so the captain can show the owner's office and the management company exactly what the system can and cannot touch.
+
+The hardware is a few thousand pounds; the work is in setting up the connectors, cleaning the PMS and inventory data so the agent has something accurate to read, and agreeing the approval rules with the captain and owner before anything goes live.
+
+
+What it will not do
+
+It will not replace the chief engineer's judgement, the captain's sign-off or the purser's eye for an invoice that looks wrong. It will make mistakes, sometimes confident ones, and the system has to be built on the assumption that it will.
+
+What it does is take a good share of the screen time off a crew who would rather be looking after the boat, and give the owner a clearer view of how that boat is running, without the data leaving it.
+
+I am grateful to the two captains in Istanbul for asking, and I would be glad to compare notes with anyone trying this on board.
