@@ -36,7 +36,7 @@ export default function TechnicalSupportPricing({ tiers }: Props) {
                 onClick={() => setCycle(c)}
                 className={`px-6 py-2.5 text-sm font-semibold capitalize transition-colors ${
                   active
-                    ? "bg-accent text-white"
+                    ? "bg-accent-strong text-white"
                     : "text-muted hover:text-white hover:bg-white/5"
                 }`}
               >
@@ -95,14 +95,14 @@ export default function TechnicalSupportPricing({ tiers }: Props) {
               <ul className="space-y-2.5 mb-7 flex-1">
                 {tier.lines.map((line, i) => (
                   <li key={i} className="text-sm text-muted leading-relaxed flex gap-2">
-                    <span className="text-accent flex-shrink-0">·</span>
+                    <span aria-hidden="true" className="mt-[0.6em] h-1 w-1 rounded-full bg-accent flex-shrink-0" />
                     <span>{line}</span>
                   </li>
                 ))}
               </ul>
               <Link
                 href={`/technical-support/sign-up?tier=${tier.slug}&cycle=${cycle}`}
-                className="inline-flex items-center justify-center bg-accent text-white font-semibold text-sm px-6 py-3 rounded hover:bg-accent/90 transition-colors"
+                className="inline-flex items-center justify-center bg-accent-strong text-white font-semibold text-sm px-6 py-3 rounded hover:bg-accent-strong/90 transition-colors"
               >
                 Sign up to {TIER_NAMES[tier.slug]}
               </Link>

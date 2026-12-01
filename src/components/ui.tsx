@@ -27,7 +27,7 @@ export function ButtonPrimary({
 }: {
   href?: string; children: React.ReactNode; className?: string; onClick?: () => void; type?: "button" | "submit" | "reset";
 }) {
-  const cls = `inline-flex items-center justify-center bg-accent text-white font-semibold text-sm px-6 py-3 rounded hover:bg-accent/90 transition-colors ${className}`;
+  const cls = `inline-flex items-center justify-center bg-accent-strong text-white font-semibold text-sm px-6 py-3 rounded hover:bg-accent-strong/90 transition-colors ${className}`;
   if (href) return <Link href={href} className={cls}>{children}</Link>;
   return <button type={type} onClick={onClick} className={cls}>{children}</button>;
 }

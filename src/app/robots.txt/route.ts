@@ -21,7 +21,7 @@ export function GET() {
     "",
     "Host: https://www.forelandmarine.com",
     "Sitemap: https://www.forelandmarine.com/sitemap.xml",
-    "Llms: https://www.forelandmarine.com/llms.txt",
+    "# LLM guidance: https://www.forelandmarine.com/llms.txt",
     "",
   ].join("\n");
 

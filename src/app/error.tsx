@@ -12,7 +12,7 @@ export default function Error({
         <h2 className="text-2xl font-light text-white mb-4">Something went wrong</h2>
         <button
           onClick={() => reset()}
-          className="bg-accent text-white font-semibold text-sm px-6 py-3 rounded hover:bg-accent/90 transition-colors"
+          className="bg-accent-strong text-white font-semibold text-sm px-6 py-3 rounded hover:bg-accent-strong/90 transition-colors"
         >
           Try again
         </button>

@@ -134,9 +134,13 @@ export default async function PostPage({ params }: Props) {
   const post = posts.find((p) => p.slug === slug);
   if (!post) notFound();
 
-  const relatedPosts = posts
-    .filter((p) => p.slug !== post.slug && p.category === post.category)
-    .slice(0, 3);
+  // Take the next three posts in the same category, wrapping round, so every
+  // article receives related links rather than only the first few listed.
+  const sameCategory = posts.filter((p) => p.category === post.category);
+  const position = sameCategory.findIndex((p) => p.slug === post.slug);
+  const relatedPosts = [1, 2, 3]
+    .map((offset) => sameCategory[(position + offset) % sameCategory.length])
+    .filter((p, i, arr) => p.slug !== post.slug && arr.indexOf(p) === i);
   const fallbackRelated =
     relatedPosts.length < 3
       ? posts.filter((p) => p.slug !== post.slug && p.category !== post.category).slice(0, 3 - relatedPosts.length)

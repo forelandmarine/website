@@ -81,7 +81,7 @@ export default function PostGrid({ posts }: { posts: Post[] }) {
             onClick={() => setActive(cat)}
             className={`px-5 py-2 rounded-full text-sm font-medium transition-all duration-200 border ${
               active === cat
-                ? "bg-accent text-white border-accent"
+                ? "bg-accent-strong text-white border-accent"
                 : "bg-transparent text-muted border-white/15 hover:border-accent/40 hover:text-white"
             }`}
           >

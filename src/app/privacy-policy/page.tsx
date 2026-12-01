@@ -3,7 +3,8 @@ import { HorizonLine } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "Privacy Policy for Foreland Marine Consultancy Ltd.",
+  description:
+    "How Foreland Marine Consultancy Ltd collects, uses and protects personal data from clients, enquiries and visitors to this website.",
   alternates: { canonical: "https://www.forelandmarine.com/privacy-policy" },
 };
 

@@ -161,15 +161,15 @@ export default function Footer() {
         </div>
 
         <div className="mt-6 pt-6 border-t border-white/8 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-sm font-light text-muted/70">
+          <p className="text-sm font-light text-muted/80">
             © {new Date().getFullYear()} Foreland Marine Consultancy Ltd. All rights reserved.
           </p>
-          <Link href="/privacy-policy" className="text-sm font-light text-muted/70 hover:text-muted transition-colors">
+          <Link href="/privacy-policy" className="text-sm font-light text-muted/80 hover:text-muted transition-colors">
             Privacy Policy
           </Link>
         </div>
 
-        <p className="mt-6 text-center text-xs font-light text-muted/60">
+        <p className="mt-6 text-center text-xs font-light text-muted/80">
           Designed and built by{" "}
           <a
             href="https://faro.is"

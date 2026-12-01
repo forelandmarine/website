@@ -102,7 +102,7 @@ function PayInner() {
                       onClick={() => setCurrency(c)}
                       className={`px-4 py-3 text-sm font-semibold border transition-colors ${
                         active
-                          ? "border-accent bg-accent text-white"
+                          ? "border-accent bg-accent-strong text-white"
                           : "border-white/15 text-muted hover:border-white/40 hover:text-white"
                       }`}
                     >
@@ -177,7 +177,7 @@ function PayInner() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex items-center justify-center bg-accent text-white font-semibold text-sm px-8 py-3.5 rounded hover:bg-accent/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                className="inline-flex items-center justify-center bg-accent-strong text-white font-semibold text-sm px-8 py-3.5 rounded hover:bg-accent-strong/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {submitting
                   ? "Redirecting to Stripe…"

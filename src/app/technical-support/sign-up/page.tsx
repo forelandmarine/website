@@ -205,7 +205,7 @@ function SignUpInner() {
                     onClick={() => setBillingCycle(c)}
                     className={`px-5 py-2.5 text-sm font-semibold capitalize transition-colors ${
                       active
-                        ? "bg-accent text-white"
+                        ? "bg-accent-strong text-white"
                         : "text-muted hover:text-white hover:bg-white/5"
                     }`}
                   >
@@ -252,9 +252,9 @@ function SignUpInner() {
                         vs {formatPrice(t, currency, "monthly")} × 12 monthly
                       </p>
                     )}
-                    <ul className="mt-3 space-y-1 text-xs text-muted leading-relaxed">
+                    <ul className="mt-3 space-y-1 text-xs text-muted leading-relaxed list-disc pl-4 marker:text-accent">
                       {TIER_LINES[t].map((line, i) => (
-                        <li key={i}>· {line}</li>
+                        <li key={i}>{line}</li>
                       ))}
                     </ul>
                   </button>
@@ -281,7 +281,7 @@ function SignUpInner() {
                     onClick={() => setCurrency(c)}
                     className={`px-5 py-2.5 text-sm font-semibold border transition-colors ${
                       active
-                        ? "border-accent bg-accent text-white"
+                        ? "border-accent bg-accent-strong text-white"
                         : "border-white/15 text-muted hover:border-white/40 hover:text-white"
                     }`}
                   >
@@ -462,7 +462,7 @@ function SignUpInner() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex items-center justify-center bg-accent text-white font-semibold text-sm px-8 py-3.5 rounded hover:bg-accent/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                className="inline-flex items-center justify-center bg-accent-strong text-white font-semibold text-sm px-8 py-3.5 rounded hover:bg-accent-strong/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {submitting
                   ? isInvoice

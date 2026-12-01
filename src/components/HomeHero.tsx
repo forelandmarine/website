@@ -35,6 +35,7 @@ export default function HomeHero() {
           sizes="100vw"
           className="object-cover opacity-65 scale-110 saturate-[1.15]"
           priority
+          fetchPriority="high"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-bg0/30 via-bg0/15 to-bg0" />
       </div>
@@ -44,6 +45,7 @@ export default function HomeHero() {
       >
         <div className="max-w-2xl">
           <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-light text-white mb-6 leading-[1.1]">
+            <span className="sr-only">Foreland Marine, independent superyacht consultancy. </span>
             Smooth sailing.<br />Every time.
           </h1>
           <p className="text-lg text-muted leading-relaxed mb-10">

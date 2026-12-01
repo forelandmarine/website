@@ -1120,6 +1120,7 @@ export const posts: Post[] = [
     slug: "sailing-vs-motor-yacht-management-differences",
     title:
       "Sailing vs Motor Yacht Management: Key Differences for Owners",
+    metaTitle: "Sailing vs Motor Yacht Management: Key Differences",
     description:
       "Crew, maintenance cycles, insurance and running costs differ between sailing and motor superyachts. What actually changes and what owners should plan for.",
     date: "2026-04-12",
@@ -1411,6 +1412,7 @@ export const posts: Post[] = [
     slug: "preparing-sailing-yacht-for-racing-season",
     title:
       "Sailing Yacht Race Season Prep: A Working Captain's Checklist",
+    metaTitle: "Sailing Yacht Race Season Prep: A Captain's Checklist",
     description:
       "Sail inventory, crew prep, safety, bottom job, systems checks. A working checklist for getting a performance sailing yacht ready to start the season.",
     date: "2026-04-19",
@@ -1973,6 +1975,7 @@ export const posts: Post[] = [
   {
     slug: "understanding-yacht-management-costs-10-percent-rule",
     title: "Yacht Running Costs: The 10% Rule and Why It Usually Misleads",
+    metaTitle: "Yacht Running Costs: The 10% Rule and Why It Misleads",
     description:
       "The 10% rule says budget 10 percent of purchase price each year. For most yachts it understates the real number. What actually drives annual running costs.",
     faqs: [
@@ -3379,6 +3382,7 @@ export const posts: Post[] = [
     slug: "how-much-does-a-superyacht-refit-cost",
     title:
       "Superyacht Refit Cost: Real Numbers for 24 to 60 Metre Yachts",
+    metaTitle: "Superyacht Refit Cost: Real Numbers for 24 to 60m Yachts",
     description:
       "Refit budgets typically run from routine maintenance work into full structural rebuilds running into millions. A breakdown by yacht size, scope and yard.",
     faqs: [

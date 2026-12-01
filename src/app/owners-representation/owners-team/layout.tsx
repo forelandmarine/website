@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: { absolute: "Superyacht New Build Owner's Team | Foreland Marine" },
   description:
-    "The owner's team for a superyacht new build, 24 to 60 metres: owner's representative, shipbuilding lawyer, family office, technical specialists and crew, and when each is appointed.",
+    "The owner's team for a 24 to 60 metre superyacht new build: representative, shipbuilding lawyer, family office, specialists and crew, and when each joins.",
   keywords: [
     "superyacht new build team",
     "yacht new build owner's team",
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Superyacht New Build Owner's Team | Foreland Marine",
     description:
-      "The owner's team for a superyacht new build, 24 to 60 metres: owner's representative, shipbuilding lawyer, family office, technical specialists and crew, and when each is appointed.",
+      "The owner's team for a 24 to 60 metre superyacht new build: representative, shipbuilding lawyer, family office, specialists and crew, and when each joins.",
     type: "website",
     url: "https://www.forelandmarine.com/owners-representation/owners-team",
   },

@@ -13,6 +13,7 @@ const config: Config = {
         bg1: "#081630",
         bg2: "#0C1E42",
         accent: "#5386B6",
+        "accent-strong": "#44729E",
         green: "#22C55E",
         muted: "#7BA8C8",
         label: "#5386B6",
