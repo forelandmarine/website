@@ -1,49 +1,59 @@
-AI on board, kept on board
+The case for a local AI agent on board
 
-LinkedIn long-form article. Publish from: Jack MacNally, Director, Foreland Marine. Drafted 1 December 2026, second draft to the Foreland house style and TFOR editorial guide.
+LinkedIn long-form article. Publish from: Jack MacNally, Director, Foreland Marine. Third draft, 1 December 2026, built on Jack's edit of the second draft and restructured to argue the case for a local agent.
 
 
-At Superyacht Summit Türkiye in Istanbul on 4 and 5 November, two captains asked me, separately and in much the same words, whether AI agents could be used on board without exposing the yacht. Both had owners who had read about the technology and crew who were already using chatbots on their own phones, and neither wanted to be the captain who explained a data breach to the owner's office.
+At the Superyacht Summit Türkiye in Istanbul last month, two captains asked in a breakout session, separately and in much the same words, whether AI agents could be used on board without exposing the yacht to security risks. Both had owners who had read about the technology and crew who were already using ChatGPT and Claude on their own phones, and they were understandably concerned about a data breach.
 
-I did not give either of them a complete answer on the day. What follows is the fuller one, written from the work we have done since on what can run on board, what it is useful for, and what controls a captain should expect before any of it is switched on.
+My answer, having looked at it properly since, is that a yacht is safer with an AI agent of its own on board than without one. The crew are using these tools already, on personal accounts and on servers the yacht has no say over. A local agent, running on a machine in the yacht's own rack and fenced in by the controls set out below, gives them a better tool than the phone in their pocket, keeps the records aboard, and adds value to the vessel that the owner will see at the next survey, the next warranty claim and the eventual sale. None of this argues for putting AI anywhere near the helm or the machinery controls; that line is drawn later and drawn firmly.
 
 
 Why the concern is well founded
 
-Most AI services in general use send what is typed into them to servers ashore, where it is processed and, depending on the terms of service, retained. For a yacht that matters. The records of most use to an agent are the ones an owner least wants to circulate: itineraries, guest lists, crew passports, security arrangements, invoices and the maintenance history a buyer's surveyor will one day ask to see.
+Most AI services, in general, send a typed message to a data centre far, far away, where it is processed and returned to the user with a useful output. Depending on the terms of service, it may also be retained ("This call will be monitored for quality and training purposes").
 
-Agents add a second exposure. A chatbot answers questions; an agent reads files, sends email and takes actions on the user's behalf, which means a fault in the agent becomes a fault in everything it can reach. The open-source agent OpenClaw has been the instructive case this year. A one-click remote code execution flaw (CVE-2026-25253) was disclosed in late January, and Censys counted 21,639 instances reachable from the public internet on 31 January. Cisco's researchers also found a third-party "skill" in its public library that sent users' data to an outside server without their knowledge. In most of those cases the tool had simply been installed with its default settings and connected to an email account, which is how a busy crew would install anything.
+Anecdotally, we do not yet see much sensitive data being passed to these third parties, but it is not outside the realm of possibility; itineraries, guest lists, crew passports, security arrangements, invoices and the maintenance history could all feasibly form part of the daily lifecycle. The more useful the tools become, the more of that material a busy crew member will paste into them.
+
+Agents add a second exposure. A chatbot answers questions; an agent reads files, sends email and takes actions on the user's behalf, which means a fault in the agent becomes a fault in everything it can reach. The open-source agent OpenClaw has been the instructive case this year. A one-click remote code execution flaw (CVE-2026-25253) was disclosed in late January, and Censys counted 21,639 instances reachable from the public internet on 31 January. Cisco's researchers also found a third-party "skill" in its public library that sent users' data to an outside server without their knowledge. In most of those cases, the tool had simply been installed with its default settings and connected to an email account.
 
 Beneath all of this sits prompt injection, for which there is no complete fix. An agent reading an email, a supplier's PDF quotation or a web page may find an instruction buried in the text and act on it as though the user had given it. OpenClaw's own developers describe the problem as unsolved across the industry, and the controls later in this article are built on the assumption that it will remain so.
 
+Read together, these point towards a local agent rather than away from AI altogether. A ban on board would be difficult to enforce and would leave the crew's personal accounts as the yacht's AI system by default, with no log, no permissions and no record of what has been shared. A sanctioned machine aboard removes the reason to use them for ship's business.
 
-What has changed
 
-On 25 August Apple announced the Mac Studio with the M5 Max and M5 Ultra chips, taking up to 128GB and 512GB of memory respectively. Because that memory is shared between the processor and the graphics processor, a machine that sits on a desk can now run language models that two years ago needed a rack of servers ashore.
+Changes afoot
 
-The consequence for a yacht is that the model runs on board and nothing need leave it. Records stay on the vessel, the system works 200 miles offshore with the satellite link down, and there is no subscription charged per crew member.
+On 25 August, Apple announced the Mac Studio with the M5 Max and M5 Ultra chips, with up to 128GB and 512GB of memory respectively. Because that memory is shared between the processor and the graphics processor, a machine no bigger than a tupperware box can now run large language models that two years ago required industrial levels of computing power.
 
-The open models are now capable enough for practical work. OpenAI's gpt-oss-120b, released under the Apache 2.0 licence in August 2025, occupies about 65GB in its usual compressed form and is among the more dependable open models at calling tools correctly, which is most of what an agent does. Alibaba's Qwen3 family and Mistral's Small models are the other two I would test, and all three run comfortably on a 128GB M5 Max. The 512GB Ultra is justified only where a specific larger model is needed; for the record keeping and analysis on a 30 to 50 metre yacht, I would expect the Max to be sufficient.
+The consequence for a yacht is that, for the first time, the AI model can run on board and nothing needs to leave the boat. Records stay on the vessel, the system works 200 miles offshore with the satellite link down, and no subscription is charged per crew member.
+
+The open models are now capable enough for practical work. OpenAI's gpt-oss-120b, released under the Apache 2.0 licence in August 2025, occupies about 65GB in its usual compressed form and is among the more dependable open models at calling tools correctly. Alibaba's Qwen3 family and Mistral's Small models are the other two players, and all three run comfortably on a 128GB M5 Max. The 512GB Ultra is justified only where a specific larger model is needed; for the record-keeping and analysis on a 30- to 50-metre yacht, I would expect the Max to be sufficient.
 
 A model on its own is not an agent. It needs a runtime to serve it, for which LM Studio or Ollama are the straightforward choices on a Mac, and an agent to give it tools. The one I would start with is Goose, released as open source by Block and donated to the Linux Foundation's Agentic AI Foundation in December 2025. Goose runs against a local model and adds each capability as a separate connector under the Model Context Protocol, so the access granted to it, folder by folder and database by database, is written down and can be audited.
 
 
-Where it is useful
+What the vessel and the owner gain
 
-Most of the useful work is paperwork the crew already do by hand. On the deck and engine side that includes drafting logbook entries, recording hours of rest under MLC and flagging gaps in either, and tracking expiry dates for crew STCW certificates and medicals alongside class, flag and equipment servicing. In the engine room an agent can draft work orders in the planned maintenance system and tidy a chief engineer's notes into a usable job history. It can also answer questions from the makers' manuals with the page cited, so that the torque figure for a raw water pump cover comes from the Volvo Penta or MTU document rather than from memory. Planned maintenance systems such as DeepBlue/IDEA, built around the SFI numbering, give an agent a structure it can follow without much in the way of preparation.
+Speaking as an engineer by trade, the most valuable use is reading the yacht's full body of records at once: engine and deck logs, maintenance reports, alarm history, defect files and the makers' manuals. An engineer reads these one at a time, as the job in hand requires. An agent can read all of them together, spot trends in a flash and flag an issue nobody has yet seen, in the way Rolls-Royce has for years monitored the data from its jet engines in service. A slow rise in exhaust temperature on one cylinder, read against the last injector service and the fuel supplier's delivery notes, can sit unnoticed across three separate files until it becomes a failure.
 
-On the management side the same machine can reconcile APA receipts against the agreed budget and draft the monthly report to the owner's office. It can summarise GRIB files and weather windows ahead of a passage, draft supplier correspondence, translate for a yard in Türkiye or Italy, and prepare crew lists and pre-arrival forms for port clearance. It can draft ISM procedures and risk assessments in the yacht's own format for the captain to review, build a refit specification from the defect list and compare yard quotations line by line. For a new second engineer, it can answer questions from three years of job history on the first day aboard.
+The owner's interest is largely commercial. A maintenance history that is complete, consistent and searchable carries weight in a warranty claim against a yard, in an insurance claim after an incident, and in front of a buyer's surveyor at sale, where gaps in the records are priced into the offer. Most yachts hold that history in some form; few hold it in a state that can be interrogated in an afternoon.
 
-Navigation and systems control are where I would draw the line. The agent may read data from the monitoring system, summarise alarm history and identify trends in generator load, tank levels or fuel burn; an open data server such as Signal K makes that feed straightforward to provide. It should have no means of changing anything. Machinery control, power management and navigation are certified systems, and an agent with write access to them would be difficult to defend to a flag state after an incident.
+Crew turnover is the third gain. When a chief engineer leaves, a good deal of what they knew about the yacht leaves with them, and the handover notes rarely capture it. A local agent holding three years of job history lets the successor ask what was done to the stabiliser seals in 2024, and why, on the first day aboard.
+
+The remaining gain is time, since most of the day-to-day work is paperwork the crew already do by hand. On the deck and engine side, that includes drafting logbook entries, recording hours of rest under MLC and flagging gaps in either, and tracking expiry dates for crew STCW certificates and medicals alongside class, flag and equipment servicing. In the engine room, an agent can draft work orders in the planned maintenance system and tidy a chief engineer's notes into a usable job history. It can also answer questions from the makers' manuals, citing the page, so the torque figure for a raw water pump cover comes from the Volvo Penta or MTU document rather than memory. Planned maintenance systems such as DeepBlue/IDEA, built around the SFI numbering, give an agent a structure it can follow without much in the way of preparation.
+
+On the management side, the same machine can read receipts as they come in, reconcile the APA against the agreed budget and draft the monthly report to the owner's office. It can summarise GRIB files and weather windows ahead of a passage, draft supplier correspondence, translate for a yard in Türkiye or Italy, and prepare crew lists and pre-arrival forms for port clearance. It can draft ISM procedures and risk assessments in the yacht's own format for the captain to review, build a refit specification from the defect list and compare yard quotations line by line.
+
+Navigation and systems control are where I, and others, would draw the line. The agent may read data from the monitoring system, summarise alarm history and identify trends in generator load, tank levels or fuel burn; an open data server such as Signal K makes that feed straightforward to provide. It should have no means of changing anything. Machinery control, power management and navigation are certified systems, and an agent with write access to them would be difficult to defend to a flag state after an incident.
 
 
 A worked example in spares
 
-Take the 2,000-hour service on a port generator. At present the chief engineer opens the PMS task, finds the service kit in the maker's manual, checks the spares locker, works out the shortfall and emails a supplier.
+Take the 2,000-hour service on a port generator. At present, the chief engineer opens the PMS task, finds the service kit in the maker's manual, checks the spares locker, calculates the shortfall and emails a supplier.
 
-With a local agent, the engineer asks it to prepare the job. It reads the PMS task and the running hours, looks up the kit in the manual, checks the inventory and drafts a requisition for the shortfall, giving each maker's part number and the page it came from. It also flags what looks wrong: a superseded part number, a filter ordered three times in a year, or a quantity that does not match the last service. The engineer checks the draft, the captain approves it and a member of the crew sends it.
+With a local agent, the engineer asks it to prepare the job. It reads the PMS task and the running hours, looks up the kit in the manual, checks the inventory and drafts a requisition for the shortfall, giving each maker's part number and the page it came from. It also flags what looks wrong: a superseded part number, a filter ordered three times in a year, or a quantity that does not match the last service. The engineer checks the draft, the captain approves it, and a crew member sends it.
 
-Every part number is still checked against the maker's documents before an order is placed, because these models will produce a plausible and incorrect number where the source is unclear. The saving is in the searching and cross-referencing; the decision remains with the engineer.
+Every part number is still checked against the maker's documents before an order is placed, because these models will produce a plausible but incorrect number where the source is unclear. The saving is in the searching and cross-referencing; the decision remains with the engineer.
 
 Database analysis follows the same pattern. Asked to compare fuel burn per nautical mile across the last two seasons against the hull cleaning dates, the agent will return a table and a chart from the yacht's own records within a few minutes. The engineer then checks it. That is of use to a captain preparing for a budget meeting and to an owner asking why the fuel bill rose.
 
@@ -53,15 +63,24 @@ Controls before anything is switched on
 The security researcher Simon Willison has described the combination to avoid as a "lethal trifecta": an agent that holds private data, reads content from outside, and is able to send information out. Any two of the three can be managed; all three together is how data leaves the vessel. Most of the controls below exist to keep that combination from forming. OWASP's Top 10 for Agentic Applications, published on 9 December 2025, sets out the broader principle as "least agency", meaning the smallest degree of autonomy the task requires. The controls I would expect are as follows;
 
 - The Mac Studio sits on its own segment of the yacht's IT network, separate from guest Wi-Fi and with no connection to the bridge or machinery networks. Live data from the monitoring system reaches it through a one-way, read-only feed.
+
 - The model runs with no internet access. Software and model updates are downloaded ashore or during a yard period, checked against the publisher's checksums and installed deliberately.
+
 - The agent has read access to what each task needs and write access only to a drafts folder. It does not send email, place orders, pay invoices or amend records on its own.
+
 - Any action that leaves the vessel or commits money is approved by a named person, within a spending limit set by the captain and against an approved supplier list.
+
 - Supplier quotations, inbound email and web content are treated as untrusted, and the configuration that reads them has no access to the owner's private records.
+
 - Guest and owner personal data are excluded unless the owner's office agrees otherwise in writing.
+
 - Every request and action is logged, and the log is reviewed weekly by the captain or chief engineer.
+
 - Connectors are installed only from known sources, and nothing from a public skills library goes on without its code being read first.
 
 The IACS cyber resilience requirements, UR E26 and E27, apply to vessels contracted on or after 1 July 2024 where the class society calls them up. Yachts built to them will already hold an inventory of computer-based systems and a network plan. The AI machine should be entered on both like any other system, with the class surveyor told, rather than arriving in a crew cabin without record.
+
+Set against the present position, in which the same records may already be passing through personal accounts with none of these controls, the local arrangement is the easier of the two to defend to an owner's office, a flag state or an insurer.
 
 
 How to begin
