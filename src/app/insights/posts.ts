@@ -51,6 +51,111 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "ai-on-board-kept-on-board",
+    title: "AI On Board - Kept On Board",
+    metaTitle: "AI On Board: A Local AI Agent for Superyachts",
+    description:
+      "We are all using it, but how can we use it safely? The case for a standalone AI agent on board, what it costs, and the guardrails to put in place before anything is switched on.",
+    metaDescription:
+      "The case for a standalone, locally hosted AI agent on a superyacht: security, the economic case, and the guardrails to put in place first.",
+    date: "2026-12-02",
+    category: "Technical",
+    readTime: "8 min read",
+    keywords: [
+      "AI on board yachts",
+      "superyacht AI agent security",
+      "local LLM superyacht",
+      "Mac Studio M5 local AI",
+      "yacht cyber security AI",
+      "AI planned maintenance yacht",
+    ],
+    content: `<p>At the Superyacht Summit Türkiye in Istanbul last month, two captains asked in a breakout session, separately and in much the same words, whether AI agents could be used on board without exposing the yacht to security risks. Both had owners who had read about the technology, crew already using ChatGPT and Claude on their own phones, and were understandably concerned about a data breach.</p>
+
+<p>In most use cases, it could be argued that a yacht is safer with its own onboard AI agent than without one. The crew already use these tools on personal accounts beyond the owner's control. A local agent on a standalone machine, fenced in by controls and guardrails, gives them a more effective tool, keeps records on board, and, by the figures below, costs less than the alternatives.</p>
+
+<p>This comes, however, with a strong warning; Never put AI anywhere near the helm or the machinery controls.</p>
+
+<figure><img src="/_next/image?url=%2Fimages%2Finsights%2Fai-on-board%2Fmac-studio-cover.png&w=1920&q=80" srcset="/_next/image?url=%2Fimages%2Finsights%2Fai-on-board%2Fmac-studio-cover.png&w=828&q=80 828w, /_next/image?url=%2Fimages%2Finsights%2Fai-on-board%2Fmac-studio-cover.png&w=1200&q=80 1200w, /_next/image?url=%2Fimages%2Finsights%2Fai-on-board%2Fmac-studio-cover.png&w=1920&q=80 1920w" sizes="(max-width: 768px) 100vw, 768px" width="1280" height="720" alt="A Mac Studio mounted in a rack below a 24-port network switch" loading="lazy" /><figcaption>A conservative estimate - the Mac Studio M5 Ultra in full spec is ~400 Million times more powerful than the Apollo moon lander, when measuring TFLOPS</figcaption></figure>
+
+<h2>Why the concern is well founded</h2>
+
+<p>Most AI services send a typed message to a data centre far, far away, where it is processed and, depending on the terms of service, retained ("This call will be monitored for quality and training purposes"). Anecdotally, we do not yet see much sensitive data passed to these third parties. Itineraries, guest lists, crew passports, invoices and the maintenance history could all feasibly form part of the daily traffic, however. The more useful the tools become, the more a busy crew member will paste into them for a quick answer.</p>
+
+<p>Agents add a second exposure because they read files, send email, and take actions on the user's behalf. OpenClaw, an open-source agent, has been the lesson this year: a one-click remote code execution flaw (CVE-2026-25253) was disclosed in late January, and Censys counted 21,639 instances open to the internet on 31 January. Beneath this sits prompt injection, where an instruction buried in an email or a supplier's PDF invoice, often in white text unreadable to the naked eye, is acted on as though the user had given it. OpenClaw's own developers describe it as unsolved across the industry.</p>
+
+<p>A locally hosted agent, however, could be the answer. With tightly controlled internet access and sufficient guardrails in place from the start, these tools could be deployed for currently unthinkable advantage. A vessel-wide ban would be difficult to enforce and would leave ad hoc personal accounts as the yacht's AI system by default, with no log, no permissions and no record of what has been shared.</p>
+
+<h2>Changes afoot</h2>
+
+<p>On 25 August, Apple announced the latest Mac Studio with the M5 Max and M5 Ultra chips, with up to 512GB of shared memory. It is one of the first highly powerful desktop computers specifically designed to run AI (or Large Language Models, to give them the correct name) locally, without needing a subscription to a larger service. A machine no bigger than a Tupperware box can now run LLMs that, two years ago, required industrial levels of computing power to be useful. For yachting applications, this means the same technology can run on board: records stay on the vessel, the system works 200 miles offshore without a satellite link, and no subscription is charged per crew member.</p>
+
+<p>OpenAI's gpt-oss-120b, Alibaba's Qwen3 and Mistral's Small models are all open, capable of highly effective work, and run on a 128GB M5 Max. LM Studio or Ollama hosts the model, and a front-end agent like Goose, released as open source under the Linux Foundation, acts as the agent. Each capability is added as a separate connector, so the access granted, folder by folder and database by database, is written down and can be audited by a systems administrator.</p>
+
+<h2>What the vessel and the owner gain</h2>
+
+<p>Speaking as an engineer by trade, the most valuable use is reading the yacht's full body of records at once: engine and deck logs, maintenance reports, alarm history, defect files and the makers' manuals. Usually read one at a time as the job requires; an agent can read them together, spot trends in a flash and flag an issue nobody has yet seen, as Rolls-Royce has done for years with data from its jet engines. A slow rise in exhaust temperature on one cylinder can sit unnoticed until it becomes a failure.</p>
+
+<p>For the owner, a complete, searchable maintenance history carries great weight in a warranty or insurance claim, and also in front of a buyer's surveyor, where gaps in the records leave room for price negotiation. It also survives crew turnover, so a new chief engineer can ask on his first day what was done to the stabiliser seals in 2024, and why, with a simple question.</p>
+
+<p>The rest is paperwork that the crew already do by hand: logbooks, hours of rest under MLC, certificate expiry dates, PMS work orders, the makers' manuals, APA reconciliation and the monthly report to the owner's office. Weather files, yard correspondence and crew lists for port clearance follow the same pattern.</p>
+
+<p>Navigation and systems control are where I, and others, would draw the line. The machine is standalone and is not connected to the yacht's communications or navigation networks, or to machinery control. Logs and exports from those systems are deliberately copied across for analysis, and the agent has no way to change anything on them. AI can be incredibly useful in passage planning, for example. Saving hours of work on pilotage, weather routing, emergency planning et cetera, but these outputted files must be checked by a human, and not uploaded directly to the ECDIS or chartplotter.</p>
+
+<p>Sometimes the best protection is the lack of a physical link between systems.</p>
+
+<h2>Feeling like a spare part</h2>
+
+<p>Take the 2,000-hour service on a port generator. The engineer asks the agent to prepare the job. It reads the PMS task and running hours, looks up the kit in the manual, checks inventory, and drafts a requisition for the shortfall, listing each part number and the page it came from. It flags what looks wrong: a superseded part number, the same part either over- or under-ordered, or an equivalent that is cheaper from a different manufacturer. The engineer checks the draft, the captain approves it, and it gets sent. Leaving time for the most important part of his job - spending time in the engine room, at one with the machinery.</p>
+
+<p>Every part number is still checked against the maker's documents, because these models can, on occasion, produce a plausible but incorrect number. The saving is in the searching and cross-referencing; the decision remains with a human.</p>
+
+<h2>The economic case</h2>
+
+<p>The Mac Studio M5 Ultra with an 80-core GPU and 128 GB shared memory (the two key figures for AI Models) is in the region of GBP 10,000/USD 13,000. ChatGPT Business, by comparison, costs USD 20 to 25 per user per month, or up to USD 3,600 a year for a crew of 12 for a service that sends the data ashore, never to be seen again. Over three or four years the local machine would come out on top, or at least break even.</p>
+
+<p>Crew time is perhaps the larger figure. YPI Crew's 2026 guide puts a rotational chief engineer on a 40- to 50-metre yacht at EUR 6,500 to 8,000 a month. Saving five hours in a 50-hour week is worth roughly EUR 15,600 to 19,200 a year in engineering salaries alone, as an illustration rather than a measurement.</p>
+
+<p>The larger returns are harder to price in advance. A wrong part number found when the box is opened after delivery could cost days. An issue caught early turns an unplanned failure into a planned repair, and on a charter yacht the difference may be a cancelled week. With maintenance commonly estimated at 5 to 10% of a yacht's original price each year, a small reduction in unplanned work should cover the new LLM within the first season.</p>
+
+<h2>Controls before anything is switched on</h2>
+
+<p>The security researcher Simon Willison has described the combination to avoid as a "lethal trifecta": an agent that holds private data, reads content from outside and can send information out. A standalone machine, whose only route to the web is a separate, controlled link and which sends nothing out without a person approving it, keeps the third in human hands. The guardrails we would recommend are as follows;</p>
+
+<ul>
+
+<li>The AI Model is standalone, with no connection to the communications, navigation, machinery or guest networks. It is used from its own screen in the ship's office, and data reaches it only via approved laptops or phones on a Virtual Private Network.</li>
+
+<li>Web access, where it is needed, is connected only through a separate satellite link or a secure, firewalled VPN. Never through the yacht's own communications network.</li>
+
+<li>Updates are checked against the publisher's checksums and installed manually.</li>
+
+<li>The agent writes only to a drafts folder. It does not send email, place orders, pay invoices or amend records on its own.</li>
+
+<li>Anything that leaves the vessel or commits a purchase order is approved by a named person, within a spending limit and against an approved supplier list.</li>
+
+<li>Supplier documents are treated as untrusted, and guest and owner data are excluded unless the owner's office agrees otherwise in writing.</li>
+
+<li>Every action is logged and the log reviewed weekly, and no connector goes on without its code being read first.</li>
+
+</ul>
+
+<p>Where a yacht is built to the IACS cyber resilience requirements, UR E26 and E27, the machine should be entered on its inventory of computer-based systems and its network plan like any other system.</p>
+
+<h2>How to begin</h2>
+
+<p>Start with one task and one person: a copy of the Planned Maintenance System with the chief engineer. Run it alongside the existing method for a month, spend time training the model, and stress-test it. The set-up can be done either in-house or by a specialist consultant.</p>
+
+<h2>What it will not do</h2>
+
+<p>None of this replaces judgement or common sense: the Captain's signature or the Purser's eye for an invoice that does not look right. The models make mistakes, some of them stated with the confidence of an excited toddler. What a local system can do is consolidate tools that many are already using, bringing them in-house in a secure manner, and place them under observation with direct accountability. It can, with the correct installation, also take a good share of the screen time away from crew who would rather be looking after the yacht.</p>
+
+<p>My thanks to the aforementioned captains for raising the question, and subsequent conversations since. I should be glad to compare notes with any owner, captain or engineer considering this for their own vessel.</p>
+
+<p><a href="mailto:info@forelandmarine.com">info@forelandmarine.com</a></p>
+
+<p><em>First published on <a href="https://www.linkedin.com/pulse/ai-board-kept-jack-macnally-qhtle/" target="_blank" rel="noopener noreferrer">LinkedIn</a> on 2 December 2026.</em></p>`,
+  },
+  {
     slug: "shipyard-insolvency-what-happens-to-the-owner",
     title: "Shipyard Insolvency: What Happens to the Owner",
     originalPublication: {
