@@ -134,7 +134,7 @@ Estimates the annual operating costs of a superyacht. Users enter yacht length, 
 
 ### PMS Database
 URL: https://www.forelandmarine.com/tools/pms-database
-Planned maintenance system database setup, licensing, and on-site population for yacht engineering departments. Foreland Marine is an authorised DeepBlue agent, with experience across IDEA, SeaHub, Aquator and other PMS platforms.
+Planned maintenance system database setup, licensing, and on-site population for yacht engineering departments. Foreland Marine is an authorised DeepBlue agent, with experience across Fluid, IDEA, SeaHub, Aquator and other PMS platforms.
 
 ### Debrief
 URL: https://www.forelandmarine.com/tools/debrief

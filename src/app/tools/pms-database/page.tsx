@@ -1,13 +1,35 @@
 import { DotGrid, Glow, HorizonLine } from "@/components/ui";
+import Image from "next/image";
+import Link from "next/link";
 import ParallaxHero from "@/components/ParallaxHero";
 
-const platforms = [
+type Platform = {
+  name: string;
+  description: string;
+  primary: boolean;
+  badge?: string;
+  logo?: { src: string; width: number; height: number };
+  href?: string;
+  linkLabel?: string;
+};
+
+const platforms: Platform[] = [
   {
     name: "DeepBlue",
     badge: "Authorised Agent",
     description:
       "Our primary platform. DNV type-approved, modular yacht management system covering PMS, crewing, inventory, compliance and finance.",
     primary: true,
+  },
+  {
+    name: "Fluid",
+    badge: "New",
+    logo: { src: "/logos/fluid-white.png", width: 1340, height: 800 },
+    href: "/tools/pms-database/fluid",
+    linkLabel: "More about Fluid",
+    description:
+      "Modern yacht management software from Superyacht Data. Maintenance, technical documentation, inventory, purchasing and daily operations in one connected platform, with AI-assisted search and an interface crews pick up quickly.",
+    primary: false,
   },
   {
     name: "IDEA",
@@ -193,30 +215,68 @@ export default function PMSDatabasePage() {
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5" data-animate-stagger>
-            {platforms.map((platform) => (
-              <div
-                key={platform.name}
-                data-animate="fade-up"
-                className={`relative p-7 border ${
-                  platform.primary
-                    ? "border-accent/40 bg-accent/5"
-                    : "border-white/8 bg-bg2/60"
-                } transition-colors`}
-              >
-                {platform.primary && (
-                  <div className="absolute top-0 left-0 right-0 h-[2px] bg-accent" />
-                )}
-                <div className="flex items-center gap-3 mb-3">
-                  <h3 className="text-lg font-semibold text-white">{platform.name}</h3>
-                  {platform.badge && (
-                    <span className="text-[10px] font-bold uppercase tracking-widest text-accent bg-accent/10 border border-accent/30 px-2.5 py-0.5 rounded-full">
-                      {platform.badge}
+            {platforms.map((platform) => {
+              const cardClass = `relative block p-7 border ${
+                platform.primary
+                  ? "border-accent/40 bg-accent/5"
+                  : "border-white/8 bg-bg2/60"
+              } transition-colors${platform.href ? " hover:border-accent/60 hover:bg-accent/10" : ""}`;
+              const content = (
+                <>
+                  {platform.primary && (
+                    <div className="absolute top-0 left-0 right-0 h-[2px] bg-accent" />
+                  )}
+                  <div className="flex items-center gap-3 mb-3">
+                    {platform.logo ? (
+                      <h3 className="leading-none">
+                        <Image
+                          src={platform.logo.src}
+                          alt={platform.name}
+                          width={platform.logo.width}
+                          height={platform.logo.height}
+                          className="h-[30px] w-auto"
+                        />
+                      </h3>
+                    ) : (
+                      <h3 className="text-lg font-semibold text-white">{platform.name}</h3>
+                    )}
+                    {platform.badge && (
+                      <span className="text-[10px] font-bold uppercase tracking-widest text-accent bg-accent/10 border border-accent/30 px-2.5 py-0.5 rounded-full">
+                        {platform.badge}
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-sm text-muted leading-relaxed">{platform.description}</p>
+                  {platform.linkLabel && (
+                    <span className="inline-block mt-3.5 text-[13px] font-semibold text-accent">
+                      {platform.linkLabel} &rarr;
                     </span>
                   )}
+                </>
+              );
+              return platform.href ? (
+                <Link key={platform.name} href={platform.href} data-animate="fade-up" className={cardClass}>
+                  {content}
+                </Link>
+              ) : (
+                <div key={platform.name} data-animate="fade-up" className={cardClass}>
+                  {content}
                 </div>
-                <p className="text-sm text-muted leading-relaxed">{platform.description}</p>
+              );
+            })}
+            <Link
+              href="/contact"
+              data-animate="fade-up"
+              className="relative block p-7 border border-dashed border-white/15 transition-colors hover:border-accent/60 hover:bg-accent/5"
+            >
+              <div className="flex items-center gap-3 mb-3">
+                <h3 className="text-lg font-semibold text-white">Not sure which system fits?</h3>
               </div>
-            ))}
+              <p className="text-sm text-muted leading-relaxed">
+                We are independent of every vendor. Tell us about the vessel and we will recommend the platform that suits it.
+              </p>
+              <span className="inline-block mt-3.5 text-[13px] font-semibold text-accent">Get in touch &rarr;</span>
+            </Link>
           </div>
         </div>
       </section>

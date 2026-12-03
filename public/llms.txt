@@ -104,7 +104,8 @@ Foreland Marine writes bylined analysis for the superyacht trade press. Index at
 - Lightship ISM: proprietary ISM and fleet reporting platform providing real-time compliance visibility, audit trails, non-conformity tracking, corrective actions, incident logs, and certification schedules. URL: https://www.forelandmarine.com/tools/lightship-ism
 - SeaTime Tracker: AIS-powered sea time logging that automatically detects and records sea time. No manual entry required. MCA-compliant. URL: https://www.forelandmarine.com/tools/seatime-tracker
 - Running Cost Calculator: estimates annual operating costs of a superyacht based on yacht length, type, and cruising area, with detailed breakdown of crew, insurance, fuel, marina fees and more. URL: https://www.forelandmarine.com/tools/running-cost-calculator
-- PMS Database: planned maintenance system database setup, licensing, and on-site population. Authorised DeepBlue agents with experience across IDEA, SeaHub, Aquator and other platforms. URL: https://www.forelandmarine.com/tools/pms-database
+- PMS Database: planned maintenance system database setup, licensing, and on-site population. Authorised DeepBlue agents with experience across Fluid, IDEA, SeaHub, Aquator and other platforms. URL: https://www.forelandmarine.com/tools/pms-database
+- Fluid: yacht management software from Superyacht Data, one of the PMS platforms Foreland recommends and sets up. URL: https://www.forelandmarine.com/tools/pms-database/fluid
 - Debrief: AI-powered race analysis tool (alpha). Telemetry, video, weather, crew positioning and comms unified on a single timeline for post-race performance review. URL: https://www.forelandmarine.com/tools/debrief
 - Weather Routing: marine meteorology and weather routing for races, ocean crossings and superyacht deliveries, in partnership with OrcaMet. URL: https://www.forelandmarine.com/tools/weather-routing
 

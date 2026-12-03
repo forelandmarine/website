@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: { absolute: "PMS Database Setup for Yachts | Foreland Marine" },
   description:
-    "Planned maintenance system setup, licensing and on-site population. Authorised DeepBlue agents, also working with IDEA, SeaHub and Aquator.",
+    "Planned maintenance system setup, licensing and on-site population. Authorised DeepBlue agents, also working with Fluid, IDEA, SeaHub and Aquator.",
   alternates: {
     canonical: "https://www.forelandmarine.com/tools/pms-database",
   },
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "PMS Database Setup for Yachts",
     description:
-      "Planned maintenance system setup, licensing and on-site population. Authorised DeepBlue agents, also working with IDEA, SeaHub and Aquator.",
+      "Planned maintenance system setup, licensing and on-site population. Authorised DeepBlue agents, also working with Fluid, IDEA, SeaHub and Aquator.",
   },
 };
 

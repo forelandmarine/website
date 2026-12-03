@@ -63,7 +63,7 @@ export default function ToolsPage() {
                   <p className="text-xs text-muted font-semibold uppercase tracking-widest mb-4">Maintenance</p>
                   <h2 className="text-2xl font-light text-white mb-3 group-hover:text-accent transition-colors">PMS Database</h2>
                   <p className="text-muted leading-relaxed">
-                    Expert PMS database setup, licensing, and on-site population. Authorised DeepBlue agents, with experience across IDEA, SeaHub, Aquator and more.
+                    Expert PMS database setup, licensing, and on-site population. Authorised DeepBlue agents, with experience across Fluid, IDEA, SeaHub, Aquator and more.
                   </p>
                 </div>
               </div>
