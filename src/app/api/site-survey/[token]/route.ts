@@ -115,6 +115,15 @@ export async function POST(req: NextRequest, { params }: Ctx) {
     return NextResponse.json({ id: data.id });
   }
 
+  if (body.action === "setDisplay") {
+    const displayPath = clean(body.displayPath, 300);
+    if (!displayPath.startsWith(`${survey.id}/`)) return bad("Bad path");
+    const { error } = await admin.from("fm_site_survey_photos").update({ display_path: displayPath })
+      .eq("id", clean(body.id, 40)).eq("survey_id", survey.id).is("display_path", null);
+    if (error) return bad("Not recorded", 500);
+    return NextResponse.json({ ok: true });
+  }
+
   if (body.action === "saveDecision") {
     const { data, error } = await admin.from("fm_site_survey_decisions").update({
       answer: clean(body.answer, 4000), settled: Boolean(body.settled), updated_at: new Date().toISOString(), updated_by: by,

@@ -134,17 +134,17 @@ export function SiteSurveyPortal({ token, title, vessel }: { token: string; titl
         const bucket = supabase.storage.from(SITE_SURVEY_BUCKET);
         const up = await bucket.uploadToSignedUrl(urls.original.path, urls.original.token, file, { contentType: file.type || "application/octet-stream" });
         if (up.error) throw up.error;
-        stage = "display copy";
-        let displayPath: string | null = null;
-        const copy = await makeDisplayCopy(file);
-        if (copy) {
-          const d = await bucket.uploadToSignedUrl(urls.display.path, urls.display.token, copy.blob, { contentType: "image/jpeg" });
-          if (!d.error) displayPath = urls.display.path;
-        }
+        // Register the photo as soon as the original is stored, then add the
+        // smaller display copy if the phone can make one within 20 seconds.
         stage = "recording photo";
-        await post({ action: "addPhoto", itemId, kind, path: urls.original.path, displayPath, fileName: file.name, size: file.size });
+        const { id: photoId } = await post({ action: "addPhoto", itemId, kind, path: urls.original.path, displayPath: null, fileName: file.name, size: file.size });
         setPending((p) => p.filter((x) => x.key !== key));
         say("Photo saved");
+        const copy = await Promise.race([makeDisplayCopy(file), new Promise<null>((r) => setTimeout(() => r(null), 20000))]);
+        if (copy) {
+          const d = await bucket.uploadToSignedUrl(urls.display.path, urls.display.token, copy.blob, { contentType: "image/jpeg" });
+          if (!d.error) await post({ action: "setDisplay", id: photoId, displayPath: urls.display.path }).catch(() => {});
+        }
       } catch (err) {
         const message = err instanceof Error ? err.message : String(err);
         setPending((p) => p.map((x) => (x.key === key ? { ...x, state: "failed", reason: stage } : x)));
