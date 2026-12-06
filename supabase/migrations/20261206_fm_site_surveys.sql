@@ -89,3 +89,10 @@ create policy fm_site_survey_decisions_staff_read on fm_site_survey_decisions fo
 insert into storage.buckets (id, name, public)
 values ('fm-site-survey-photos', 'fm-site-survey-photos', false)
 on conflict (id) do nothing;
+
+-- Per-item outstanding questions (spares, documents) and the answers recorded
+-- on board; 'S' items carry spares and documents only.
+alter table fm_site_survey_items add column if not exists questions jsonb not null default '[]'::jsonb;
+alter table fm_site_survey_items add column if not exists answers jsonb not null default '{}'::jsonb;
+alter table fm_site_survey_items drop constraint if exists fm_site_survey_items_pri_check;
+alter table fm_site_survey_items add constraint fm_site_survey_items_pri_check check (pri in ('A', 'B', 'P', 'S'));

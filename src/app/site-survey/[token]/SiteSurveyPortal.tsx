@@ -10,7 +10,8 @@ import {
 } from "@/lib/site-survey";
 
 type Status = SiteSurveyItem["status"];
-type Filter = "all" | "A" | "B" | "P" | "nophoto" | "open";
+type Filter = "all" | "A" | "B" | "P" | "S" | "nophoto" | "open" | "outstanding";
+type Answers = Record<string, { text: string; qty?: string }>;
 type Pending = { key: string; itemId: string; kind: "nameplate" | "general"; file: File; state: "uploading" | "failed" };
 
 const STATUS: Record<Status, string> = { open: "Open", done: "Done", notseen: "Not seen" };
@@ -19,8 +20,9 @@ const STATUS_STYLE: Record<Status, string> = {
   done: "border-navy bg-navy text-white",
   notseen: "border-black bg-black text-white",
 };
-const PRI_LABEL = { A: "A", B: "B", P: "Ph" } as const;
-const PRI_TITLE = { A: "Do on this visit", B: "If time allows", P: "Photograph only" } as const;
+const PRI_LABEL = { A: "A", B: "B", P: "Ph", S: "Sp" } as const;
+const PRI_TITLE = { A: "Do on this visit", B: "If time allows", P: "Photograph only", S: "Spares and documents only" } as const;
+const answered = (it: SiteSurveyItem) => (it.questions ?? []).filter((q) => { const a = it.answers?.[q.key]; return a && (a.text || a.qty); }).length;
 const FIELD_LABEL: Record<(typeof ITEM_FIELDS)[number], string> = {
   maker: "Maker (as on the plate)", model: "Model or type", serial: "Serial number",
   deck: "Deck", space: "Space", frame: "Frame", notes: "Notes: answer to the check, other plate data, condition",
@@ -79,7 +81,8 @@ export function SiteSurveyPortal({ token, title, vessel }: { token: string; titl
 
   const visible = useMemo(() => items.filter((it) => {
     const np = photosByItem.get(it.id)?.length ?? 0;
-    if (filter === "A" || filter === "B" || filter === "P") { if (it.pri !== filter) return false; }
+    if (filter === "A" || filter === "B" || filter === "P" || filter === "S") { if (it.pri !== filter) return false; }
+    else if (filter === "outstanding") { if (!(it.questions?.length) || answered(it) >= it.questions.length) return false; }
     else if (filter === "nophoto") { if (it.photo_held || np) return false; }
     else if (filter === "open") { if (it.status !== "open") return false; }
     if (deck && (it.held_deck || "No location held") !== deck) return false;
@@ -106,9 +109,9 @@ export function SiteSurveyPortal({ token, title, vessel }: { token: string; titl
     return r.json();
   }
 
-  async function saveItem(id: string, fields: Record<string, string>, status: Status) {
+  async function saveItem(id: string, fields: Record<string, string>, status: Status, answers: Answers) {
     try {
-      const { item } = await post({ action: "saveItem", id, fields, status });
+      const { item } = await post({ action: "saveItem", id, fields, status, answers });
       setItems((xs) => xs.map((x) => (x.id === id ? item : x)));
       say("Saved");
       return true;
@@ -208,7 +211,7 @@ export function SiteSurveyPortal({ token, title, vessel }: { token: string; titl
               </select>
             </div>
             <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Filter">
-              {([["all", "All"], ["A", "A: this visit"], ["B", "B: if time"], ["P", "Photo only"], ["nophoto", "No photo yet"], ["open", "Not done"]] as const).map(([k, label]) => (
+              {([["all", "All"], ["A", "A: this visit"], ["B", "B: if time"], ["P", "Photo only"], ["S", "Spares only"], ["outstanding", "Questions unanswered"], ["nophoto", "No photo yet"], ["open", "Not done"]] as const).map(([k, label]) => (
                 <button key={k} aria-pressed={filter === k} onClick={() => setFilter(k)}
                   className={`rounded-full border px-3 py-1.5 text-sm ${filter === k ? "border-navy bg-navy text-white" : "border-neutral-300 text-black hover:border-navy"}`}>
                   {label}
@@ -246,12 +249,17 @@ export function SiteSurveyPortal({ token, title, vessel }: { token: string; titl
             <table className="text-sm tabular-nums">
               <tbody>
                 {[["Items", items.length], ["Done", items.filter((i) => i.status === "done").length], ["Not seen", items.filter((i) => i.status === "notseen").length],
-                  ["Photos", photos.length], ["Decisions settled", `${decisions.filter((d) => d.settled).length} of ${decisions.length}`]].map(([k, v]) => (
+                  ["Photos", photos.length],
+                  ["Questions answered", `${items.reduce((n, i) => n + answered(i), 0)} of ${items.reduce((n, i) => n + (i.questions?.length ?? 0), 0)}`],
+                  ["Decisions settled", `${decisions.filter((d) => d.settled).length} of ${decisions.length}`]].map(([k, v]) => (
                   <tr key={k as string} className="border-b border-neutral-200"><td className="py-1.5 pr-8">{k}</td><td className="py-1.5 font-semibold">{v}</td></tr>
                 ))}
               </tbody>
             </table>
-            <a href={`${api}?format=csv`} className="inline-block rounded bg-navy px-4 py-2.5 text-sm font-semibold text-white hover:bg-black">Download readings (CSV)</a>
+            <div className="flex flex-wrap gap-2">
+              <a href={`${api}?format=csv`} className="inline-block rounded bg-navy px-4 py-2.5 text-sm font-semibold text-white hover:bg-black">Download readings (CSV)</a>
+              <a href={`${api}?format=answers`} className="inline-block rounded border border-navy px-4 py-2.5 text-sm font-semibold text-navy hover:bg-navy hover:text-white">Download outstanding information (CSV)</a>
+            </div>
           </section>
         )}
       </div>
@@ -264,17 +272,19 @@ export function SiteSurveyPortal({ token, title, vessel }: { token: string; titl
 
 function ItemRow({ it, photos, pending, open, onToggle, onSave, onUpload, onRetry }: {
   it: SiteSurveyItem; photos: SiteSurveyPhoto[]; pending: Pending[]; open: boolean; onToggle: () => void;
-  onSave: (id: string, fields: Record<string, string>, status: Status) => Promise<boolean>;
+  onSave: (id: string, fields: Record<string, string>, status: Status, answers: Answers) => Promise<boolean>;
   onUpload: (id: string, kind: Pending["kind"], files: File[]) => void; onRetry: (p: Pending) => void;
 }) {
   const serial = it.serial || it.held_serial;
+  const nq = it.questions?.length ?? 0;
+  const na = answered(it);
   const camText = photos.length ? `${photos.length} photo${photos.length > 1 ? "s" : ""}` : it.photo_held ? "photo on file" : "no photo";
   return (
     <li className="border-b border-neutral-200">
       <button onClick={onToggle} aria-expanded={open}
         className="grid w-full grid-cols-[34px_1fr_auto] items-start gap-3 px-1 py-3 text-left hover:bg-neutral-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-navy">
         <span title={PRI_TITLE[it.pri]}
-          className={`mt-0.5 rounded py-0.5 text-center font-mono text-xs font-bold ${it.pri === "A" ? "bg-navy text-white" : it.pri === "B" ? "border border-navy text-navy" : "border border-black text-black"}`}>
+          className={`mt-0.5 rounded py-0.5 text-center font-mono text-xs font-bold ${it.pri === "A" ? "bg-navy text-white" : it.pri === "B" ? "border border-navy text-navy" : it.pri === "S" ? "bg-black text-white" : "border border-black text-black"}`}>
           {PRI_LABEL[it.pri]}
         </span>
         <span className="min-w-0">
@@ -286,6 +296,7 @@ function ItemRow({ it, photos, pending, open, onToggle, onSave, onUpload, onRetr
           )}
         </span>
         <span className="flex flex-wrap items-center justify-end gap-2">
+          {nq > 0 && <span className={`whitespace-nowrap text-xs ${na >= nq ? "text-navy" : "text-neutral-500"}`}>{na}/{nq} answered</span>}
           <span className="whitespace-nowrap text-xs text-neutral-500">{camText}</span>
           <span className={`whitespace-nowrap rounded-full border px-2 py-0.5 text-xs ${STATUS_STYLE[it.status]}`}>{STATUS[it.status]}</span>
         </span>
@@ -297,11 +308,15 @@ function ItemRow({ it, photos, pending, open, onToggle, onSave, onUpload, onRetr
 
 function ItemPanel({ it, photos, pending, onSave, onUpload, onRetry }: {
   it: SiteSurveyItem; photos: SiteSurveyPhoto[]; pending: Pending[];
-  onSave: (id: string, fields: Record<string, string>, status: Status) => Promise<boolean>;
+  onSave: (id: string, fields: Record<string, string>, status: Status, answers: Answers) => Promise<boolean>;
   onUpload: (id: string, kind: Pending["kind"], files: File[]) => void; onRetry: (p: Pending) => void;
 }) {
   const [fields, setFields] = useState<Record<string, string>>(() => Object.fromEntries(ITEM_FIELDS.map((f) => [f, it[f] ?? ""])));
   const [status, setStatus] = useState<Status>(it.status);
+  const [answers, setAnswers] = useState<Answers>(() => ({ ...(it.answers ?? {}) }));
+  const setAnswer = (k: string, patch: Partial<{ text: string; qty: string }>) =>
+    setAnswers((a) => ({ ...a, [k]: { text: a[k]?.text ?? "", qty: a[k]?.qty ?? "", ...patch } }));
+  const groups = [...new Set((it.questions ?? []).map((q) => q.group))];
   const [saving, setSaving] = useState(false);
   const nameplate = useRef<HTMLInputElement>(null);
   const general = useRef<HTMLInputElement>(null);
@@ -316,7 +331,7 @@ function ItemPanel({ it, photos, pending, onSave, onUpload, onRetry }: {
 
       <div className="grid gap-3 sm:grid-cols-2">
         {ITEM_FIELDS.map((f) => (
-          <label key={f} htmlFor={`f-${it.id}-${f}`} className={`grid gap-1 text-xs text-neutral-600 ${f === "notes" ? "sm:col-span-2" : ""}`}>
+          <label key={f} htmlFor={`f-${it.id}-${f}`} className={`grid content-start gap-1 text-xs text-neutral-600 ${f === "notes" ? "sm:col-span-2" : ""}`}>
             {FIELD_LABEL[f]}
             {f === "notes" ? (
               <textarea id={`f-${it.id}-${f}`} rows={3} value={fields[f]} onChange={(e) => setFields({ ...fields, [f]: e.target.value })}
@@ -330,6 +345,38 @@ function ItemPanel({ it, photos, pending, onSave, onUpload, onRetry }: {
           </label>
         ))}
       </div>
+
+      {groups.length > 0 && (
+        <div className="grid gap-3">
+          <h3 className="text-sm font-semibold text-navy">Outstanding information</h3>
+          {groups.map((g) => (
+            <div key={g} className="grid gap-0">
+              <h4 className="border-b border-black pb-1 text-xs font-bold uppercase tracking-[0.06em] text-black">{g}</h4>
+              {(it.questions ?? []).filter((q) => q.group === g).map((q) => (
+                <div key={q.key} className="grid gap-2 border-b border-neutral-200 py-2.5 sm:grid-cols-[1fr_minmax(0,220px)_80px] sm:items-start sm:gap-3">
+                  <div className="min-w-0 text-sm">
+                    <span className="block font-medium">{q.label}</span>
+                    {q.held && <span className="block font-mono text-[11px] text-neutral-500">held: {q.held}</span>}
+                    <span className="block text-xs text-neutral-600">{q.ask}</span>
+                  </div>
+                  <label className="grid content-start gap-0.5 text-[11px] text-neutral-500">
+                    {g === "Documents" ? "On board? Title or number" : "Part number or answer"}
+                    <input value={answers[q.key]?.text ?? ""} onChange={(e) => setAnswer(q.key, { text: e.target.value })} autoComplete="off"
+                      className="rounded border border-neutral-300 px-2.5 py-1.5 text-sm text-black focus:border-navy focus:outline-none placeholder:text-neutral-400" />
+                  </label>
+                  {q.qty ? (
+                    <label className="grid content-start gap-0.5 text-[11px] text-neutral-500">
+                      On board
+                      <input value={answers[q.key]?.qty ?? ""} onChange={(e) => setAnswer(q.key, { qty: e.target.value })} inputMode="decimal" autoComplete="off"
+                        className="rounded border border-neutral-300 px-2.5 py-1.5 text-sm tabular-nums text-black focus:border-navy focus:outline-none" />
+                    </label>
+                  ) : <span className="hidden sm:block" />}
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+      )}
 
       <div className="inline-flex w-fit overflow-hidden rounded border border-neutral-300" role="group" aria-label="Status">
         {(Object.keys(STATUS) as Status[]).map((s) => (
@@ -369,7 +416,7 @@ function ItemPanel({ it, photos, pending, onSave, onUpload, onRetry }: {
       </div>
 
       <div className="flex flex-wrap items-center gap-3">
-        <button disabled={saving} onClick={async () => { setSaving(true); await onSave(it.id, fields, status); setSaving(false); }}
+        <button disabled={saving} onClick={async () => { setSaving(true); await onSave(it.id, fields, status, answers); setSaving(false); }}
           className="rounded bg-navy px-5 py-2.5 text-sm font-semibold text-white hover:bg-black disabled:opacity-50">
           {saving ? "Saving" : "Save"}
         </button>

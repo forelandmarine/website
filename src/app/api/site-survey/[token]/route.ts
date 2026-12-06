@@ -35,6 +35,7 @@ export async function GET(req: NextRequest, { params }: Ctx) {
 
   const format = req.nextUrl.searchParams.get("format");
   if (format === "csv") return csv(survey.title, items.data as SiteSurveyItem[], photos.data as SiteSurveyPhoto[]);
+  if (format === "answers") return answersCsv(survey.title, items.data as SiteSurveyItem[]);
 
   const ph = (photos.data ?? []) as SiteSurveyPhoto[];
   const paths = [...new Set(ph.flatMap((p) => [p.display_path || p.path, p.path]))];
@@ -67,6 +68,17 @@ export async function POST(req: NextRequest, { params }: Ctx) {
     const status = body.status === "done" || body.status === "notseen" ? body.status : "open";
     const patch: Record<string, unknown> = { status, updated_at: new Date().toISOString(), updated_by: by };
     for (const f of ITEM_FIELDS) patch[f] = clean((body.fields as Record<string, unknown> | undefined)?.[f], f === "notes" ? 4000 : 200);
+    if (body.answers && typeof body.answers === "object") {
+      const { data: cur } = await admin.from("fm_site_survey_items").select("questions").eq("id", id).eq("survey_id", survey.id).maybeSingle();
+      const keys = new Set(((cur?.questions ?? []) as { key: string }[]).map((q) => q.key));
+      const answers: Record<string, { text: string; qty: string }> = {};
+      for (const [k, v] of Object.entries(body.answers as Record<string, { text?: unknown; qty?: unknown }>)) {
+        if (!keys.has(k) || !v) continue;
+        const a = { text: clean(v.text, 600), qty: clean(v.qty, 20) };
+        if (a.text || a.qty) answers[k] = a;
+      }
+      patch.answers = answers;
+    }
     const { data, error } = await admin.from("fm_site_survey_items").update(patch).eq("id", id).eq("survey_id", survey.id).select("*").maybeSingle();
     if (error || !data) return bad("Not saved", 500);
     return NextResponse.json({ item: data });
@@ -114,15 +126,31 @@ export async function POST(req: NextRequest, { params }: Ctx) {
   return bad("Unknown action");
 }
 
+const cell = (v: unknown) => {
+  let s = String(v ?? "");
+  if (/^[=+\-@]/.test(s)) s = "'" + s;
+  return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+};
+
+function answersCsv(title: string, items: SiteSurveyItem[]) {
+  const cols = ["ref", "equipment", "group", "key", "item", "held", "asked", "answer", "qty_on_board", "updated_at", "updated_by"];
+  const lines = [cols.join(",")];
+  for (const i of items) for (const q of i.questions ?? []) {
+    const a = i.answers?.[q.key];
+    lines.push([i.ref, i.name, q.group, q.key, q.label, q.held, q.ask, a?.text ?? "", a?.qty ?? "", i.updated_at ?? "", i.updated_by].map(cell).join(","));
+  }
+  return new NextResponse(lines.join("\n"), {
+    headers: {
+      "Content-Type": "text/csv; charset=utf-8",
+      "Content-Disposition": `attachment; filename="${title.replace(/[^\w ,.-]/g, "")} outstanding information.csv"`,
+    },
+  });
+}
+
 function csv(title: string, items: SiteSurveyItem[], photos: SiteSurveyPhoto[]) {
   const count = new Map<string, number>();
   for (const p of photos) count.set(p.item_id, (count.get(p.item_id) ?? 0) + 1);
   const cols = ["ref", "pri", "name", "held_model", "held_serial", "held_deck", "held_space", "status", "maker", "model", "serial", "deck", "space", "frame", "notes", "photos", "updated_at", "updated_by"] as const;
-  const cell = (v: unknown) => {
-    let s = String(v ?? "");
-    if (/^[=+\-@]/.test(s)) s = "'" + s;
-    return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-  };
   const lines = [cols.join(","), ...items.map((i) => cols.map((c) => cell(c === "photos" ? count.get(i.id) ?? 0 : (i as Record<string, unknown>)[c])).join(","))];
   return new NextResponse(lines.join("\n"), {
     headers: {

@@ -10,12 +10,19 @@ export const TOKEN_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-
 export type SiteSurvey = { id: string; title: string; vessel_name: string | null };
 
 export type SiteSurveyItem = {
-  id: string; ref: string; ord: number; pri: "A" | "B" | "P"; name: string;
+  id: string; ref: string; ord: number; pri: "A" | "B" | "P" | "S"; name: string;
   held_model: string; held_serial: string; held_deck: string; held_space: string;
   todo: string; why: string; photo_held: boolean; in_register: boolean;
   maker: string; model: string; serial: string; deck: string; space: string; frame: string; notes: string;
   status: "open" | "done" | "notseen"; updated_at: string | null; updated_by: string;
+  questions: SiteSurveyQuestion[]; answers: Record<string, SiteSurveyAnswer>;
 };
+
+// Outstanding information for an item beyond the identity fields.
+export type SiteSurveyQuestion = {
+  key: string; group: "Spares" | "Documents" | string; label: string; held: string; ask: string; qty: boolean;
+};
+export type SiteSurveyAnswer = { text: string; qty?: string };
 
 export type SiteSurveyPhoto = {
   id: string; item_id: string; kind: "nameplate" | "general"; path: string; display_path: string | null;
