@@ -123,6 +123,14 @@ export async function POST(req: NextRequest, { params }: Ctx) {
     return NextResponse.json({ decision: data });
   }
 
+  if (body.action === "clientError") {
+    console.error("site-survey upload failed", JSON.stringify({
+      survey: survey.id, stage: clean(body.stage, 40), message: clean(body.message, 400), item: clean(body.itemId, 40),
+      fileType: clean(body.fileType, 60), fileSize: Number(body.fileSize) || null, fileName: clean(body.fileName, 120), ua: clean(body.ua, 300),
+    }));
+    return NextResponse.json({ ok: true });
+  }
+
   return bad("Unknown action");
 }
 

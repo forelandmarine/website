@@ -241,7 +241,8 @@ export default function RootLayout({
           {`window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
-gtag('config', 'AW-18530780689');`}
+// Private-link and admin pages carry tokens in the URL: never report them.
+if (!/^\\/(site-survey|s|q|i|admin|login|pay)(\\/|$)/.test(location.pathname)) gtag('config', 'AW-18530780689');`}
         </Script>
       </body>
     </html>

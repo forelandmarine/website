@@ -12,7 +12,7 @@ import {
 type Status = SiteSurveyItem["status"];
 type Filter = "all" | "A" | "B" | "P" | "S" | "nophoto" | "open" | "outstanding";
 type Answers = Record<string, { text: string; qty?: string }>;
-type Pending = { key: string; itemId: string; kind: "nameplate" | "general"; file: File; state: "uploading" | "failed" };
+type Pending = { key: string; itemId: string; kind: "nameplate" | "general"; file: File; state: "uploading" | "failed"; reason?: string };
 
 const STATUS: Record<Status, string> = { open: "Open", done: "Done", notseen: "Not seen" };
 const STATUS_STYLE: Record<Status, string> = {
@@ -126,23 +126,30 @@ export function SiteSurveyPortal({ token, title, vessel }: { token: string; titl
     for (const file of files) {
       const key = `${itemId}-${Date.now()}-${Math.random()}`;
       setPending((p) => [...p, { key, itemId, kind, file, state: "uploading" }]);
+      let stage = "upload slot";
       try {
         const ext = (file.name.split(".").pop() || "jpg").toLowerCase();
         const urls = await post({ action: "uploadUrls", itemId, ext });
+        stage = "sending photo";
         const bucket = supabase.storage.from(SITE_SURVEY_BUCKET);
         const up = await bucket.uploadToSignedUrl(urls.original.path, urls.original.token, file, { contentType: file.type || "application/octet-stream" });
         if (up.error) throw up.error;
+        stage = "display copy";
         let displayPath: string | null = null;
         const copy = await makeDisplayCopy(file);
         if (copy) {
           const d = await bucket.uploadToSignedUrl(urls.display.path, urls.display.token, copy.blob, { contentType: "image/jpeg" });
           if (!d.error) displayPath = urls.display.path;
         }
+        stage = "recording photo";
         await post({ action: "addPhoto", itemId, kind, path: urls.original.path, displayPath, fileName: file.name, size: file.size });
         setPending((p) => p.filter((x) => x.key !== key));
         say("Photo saved");
-      } catch {
-        setPending((p) => p.map((x) => (x.key === key ? { ...x, state: "failed" } : x)));
+      } catch (err) {
+        const message = err instanceof Error ? err.message : String(err);
+        setPending((p) => p.map((x) => (x.key === key ? { ...x, state: "failed", reason: stage } : x)));
+        // Report the failure so it shows in the server log.
+        post({ action: "clientError", stage, message, itemId, fileType: file.type, fileSize: file.size, fileName: file.name, ua: navigator.userAgent }).catch(() => {});
       }
     }
     refresh();
@@ -407,7 +414,7 @@ function ItemPanel({ it, photos, pending, onSave, onUpload, onRetry }: {
           {pending.map((p) => (
             <span key={p.key} className="grid w-24 gap-1 text-[11px] text-neutral-600">
               <span className="grid h-24 w-24 place-items-center rounded border border-dashed border-neutral-400 p-1 text-center">
-                {p.state === "uploading" ? "Uploading" : "Not uploaded"}
+                {p.state === "uploading" ? "Uploading" : `Not uploaded (${p.reason ?? "error"})`}
               </span>
               {p.state === "failed" ? <button onClick={() => onRetry(p)} className="rounded border border-navy py-0.5 text-navy">Retry</button> : p.kind}
             </span>
