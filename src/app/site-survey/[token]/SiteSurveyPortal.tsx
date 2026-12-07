@@ -195,7 +195,7 @@ export function SiteSurveyPortal({ token, title, vessel }: { token: string; titl
         </div>
 
         <nav className="mt-5 flex gap-1 overflow-x-auto border-b border-neutral-200" role="tablist">
-          {([["list", "Equipment"], ["decisions", "Captain decisions"], ["export", "Export"]] as const).map(([k, label]) => (
+          {([["list", "Equipment"], ["decisions", "Captain decisions"], ["export", "Export"]] as const).filter(([k]) => k !== "decisions" || decisions.length > 0).map(([k, label]) => (
             <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)}
               className={`whitespace-nowrap border-b-[3px] px-4 py-2.5 text-sm ${tab === k ? "border-navy font-semibold text-navy" : "border-transparent text-neutral-600 hover:text-black"}`}>
               {label}
@@ -258,7 +258,7 @@ export function SiteSurveyPortal({ token, title, vessel }: { token: string; titl
                 {[["Items", items.length], ["Done", items.filter((i) => i.status === "done").length], ["Not seen", items.filter((i) => i.status === "notseen").length],
                   ["Photos", photos.length],
                   ["Questions answered", `${items.reduce((n, i) => n + answered(i), 0)} of ${items.reduce((n, i) => n + (i.questions?.length ?? 0), 0)}`],
-                  ["Decisions settled", `${decisions.filter((d) => d.settled).length} of ${decisions.length}`]].map(([k, v]) => (
+                  ...(decisions.length ? [["Decisions settled", `${decisions.filter((d) => d.settled).length} of ${decisions.length}`]] : [])].map(([k, v]) => (
                   <tr key={k as string} className="border-b border-neutral-200"><td className="py-1.5 pr-8">{k}</td><td className="py-1.5 font-semibold">{v}</td></tr>
                 ))}
               </tbody>
