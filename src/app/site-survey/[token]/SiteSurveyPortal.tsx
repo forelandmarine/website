@@ -21,7 +21,7 @@ const STATUS_STYLE: Record<Status, string> = {
   notseen: "border-black bg-black text-white",
 };
 const PRI_LABEL = { A: "A", B: "B", P: "Ph", S: "Sp" } as const;
-const PRI_TITLE = { A: "Do on this visit", B: "If time allows", P: "Photograph only", S: "Spares and documents only" } as const;
+const PRI_TITLE = { A: "Do on this visit", B: "If time allows", P: "Photograph only", S: "Documents only" } as const;
 const answered = (it: SiteSurveyItem) => (it.questions ?? []).filter((q) => { const a = it.answers?.[q.key]; return a && (a.text || a.qty); }).length;
 const FIELD_LABEL: Record<(typeof ITEM_FIELDS)[number], string> = {
   maker: "Maker (as on the plate)", model: "Model or type", serial: "Serial number",
@@ -218,7 +218,7 @@ export function SiteSurveyPortal({ token, title, vessel }: { token: string; titl
               </select>
             </div>
             <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Filter">
-              {([["all", "All"], ["A", "A: this visit"], ["B", "B: if time"], ["P", "Photo only"], ["S", "Spares only"], ["outstanding", "Questions unanswered"], ["nophoto", "No photo yet"], ["open", "Not done"]] as const).map(([k, label]) => (
+              {([["all", "All"], ["A", "A: this visit"], ["B", "B: if time"], ["P", "Photo only"], ["S", "Documents only"], ["outstanding", "Questions unanswered"], ["nophoto", "No photo yet"], ["open", "Not done"]] as const).map(([k, label]) => (
                 <button key={k} aria-pressed={filter === k} onClick={() => setFilter(k)}
                   className={`rounded-full border px-3 py-1.5 text-sm ${filter === k ? "border-navy bg-navy text-white" : "border-neutral-300 text-black hover:border-navy"}`}>
                   {label}
