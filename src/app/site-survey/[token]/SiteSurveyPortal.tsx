@@ -36,7 +36,7 @@ export function SiteSurveyPortal({ token, title, vessel }: { token: string; titl
   const [decisions, setDecisions] = useState<SiteSurveyDecision[]>([]);
   const [loadState, setLoadState] = useState<"loading" | "ready" | "error">("loading");
   const [tab, setTab] = useState<"list" | "decisions" | "export">("list");
-  const [filter, setFilter] = useState<Filter>("all");
+  const [filter, setFilter] = useState<Filter>("open");
   const [q, setQ] = useState("");
   const [deck, setDeck] = useState("");
   const [open, setOpen] = useState<string | null>(null);
@@ -218,7 +218,7 @@ export function SiteSurveyPortal({ token, title, vessel }: { token: string; titl
               </select>
             </div>
             <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Filter">
-              {([["all", "All"], ["A", "A: this visit"], ["B", "B: if time"], ["P", "Photo only"], ["S", "Documents only"], ["outstanding", "Questions unanswered"], ["nophoto", "No photo yet"], ["open", "Not done"]] as const).map(([k, label]) => (
+              {([["open", "Not done"], ["all", "All"], ["A", "A: this visit"], ["B", "B: if time"], ["P", "Photo only"], ["S", "Documents only"], ["outstanding", "Questions unanswered"], ["nophoto", "No photo yet"]] as const).map(([k, label]) => (
                 <button key={k} aria-pressed={filter === k} onClick={() => setFilter(k)}
                   className={`rounded-full border px-3 py-1.5 text-sm ${filter === k ? "border-navy bg-navy text-white" : "border-neutral-300 text-black hover:border-navy"}`}>
                   {label}
