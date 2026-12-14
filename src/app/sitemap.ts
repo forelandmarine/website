@@ -20,7 +20,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/tools": "2026-09-09",
     "/tools/lightship-ism": "2026-10-21",
     "/tools/seatime-tracker": "2026-10-21",
-    "/tools/pms-database": "2026-12-03",
+    "/tools/pms-database": "2026-12-14",
+    "/tools/pms-database/deepblue": "2026-12-14",
     "/tools/pms-database/fluid": "2026-12-03",
     "/tools/debrief": "2026-09-09",
     "/tools/weather-routing": "2026-09-09",
@@ -126,6 +127,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: lastUpdated("/tools/pms-database"),
       changeFrequency: "monthly",
       priority: 0.6,
+    },
+    {
+      url: `${baseUrl}/tools/pms-database/deepblue`,
+      lastModified: lastUpdated("/tools/pms-database/deepblue"),
+      changeFrequency: "monthly",
+      priority: 0.5,
     },
     {
       url: `${baseUrl}/tools/pms-database/fluid`,

@@ -9,6 +9,7 @@ type Platform = {
   primary: boolean;
   badge?: string;
   logo?: { src: string; width: number; height: number };
+  logoClassName?: string;
   href?: string;
   linkLabel?: string;
 };
@@ -16,10 +17,14 @@ type Platform = {
 const platforms: Platform[] = [
   {
     name: "DeepBlue",
-    badge: "Authorised Agent",
+    badge: "Implementation Partner",
+    logo: { src: "/logos/deepblue-white.png", width: 900, height: 229 },
+    logoClassName: "h-[22px] w-auto",
+    href: "/tools/pms-database/deepblue",
+    linkLabel: "More about DeepBlue",
     description:
-      "Our primary platform. DNV type-approved, modular yacht management system covering PMS, crewing, inventory, compliance and finance.",
-    primary: true,
+      "Modular yacht management platform covering maintenance, crewing, inventory, finance, compliance and charter. Its planned maintenance system holds DNV Type Approval and a Lloyd\u2019s Register Software Conformity Assessment.",
+    primary: false,
   },
   {
     name: "Fluid",
@@ -234,7 +239,7 @@ export default function PMSDatabasePage() {
                           alt={platform.name}
                           width={platform.logo.width}
                           height={platform.logo.height}
-                          className="h-[30px] w-auto"
+                          className={platform.logoClassName ?? "h-[30px] w-auto"}
                         />
                       </h3>
                     ) : (
