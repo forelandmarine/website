@@ -12,6 +12,11 @@ const VALID_DOCS: Record<string, string> = {
   "subscription-agreement": "subscription-agreement.pdf",
   "technical-plan": "technical-plan.png",
   "technical-plan-option-b": "technical-plan-option-b.png",
+  "option-b-aerial": "option-b-aerial.png",
+  "option-b-top": "option-b-top.png",
+  "option-b-yard": "option-b-yard.png",
+  "option-b-dock": "option-b-dock.png",
+  "option-b-workshops": "option-b-workshops.png",
 };
 
 function verifyToken(token: string): string | null {

@@ -16,6 +16,11 @@ const documents = [
   { id: "subscription-agreement", title: "Subscription Agreement (Draft)", description: "Draft subscription agreement for prospective investors.", ext: "pdf" },
   { id: "technical-plan", title: "Tipner Technical Plan", description: "2D top-down site plan of the Tipner West superyacht refit facility, including pontoon spine, paint sheds, warehouses and yard boundaries.", ext: "png" },
   { id: "technical-plan-option-b", title: "Tipner Technical Plan, Option B", description: "Site plan v46. The shipyard layout is unchanged, with a separate development of light industrial workshops for marine and associated trades.", ext: "png" },
+  { id: "option-b-aerial", title: "Tipner Option B, Aerial View", description: "The whole site from the south, with the workshops in the foreground and the shipyard beyond. Illustrative render.", ext: "png" },
+  { id: "option-b-top", title: "Tipner Option B, Top-Down View", description: "The site seen from directly above, on the same framing as the technical plan. Illustrative render.", ext: "png" },
+  { id: "option-b-yard", title: "Tipner Option B, Yard View", description: "The refit yard, sheds, hardstanding and travel hoist dock. Illustrative render.", ext: "png" },
+  { id: "option-b-dock", title: "Tipner Option B, Dock View", description: "The travel hoist dock and the yard, seen from the water. Illustrative render.", ext: "png" },
+  { id: "option-b-workshops", title: "Tipner Option B, Workshops View", description: "The light industrial workshops for marine and associated trades. Illustrative render.", ext: "png" },
 ];
 
 export default function ForelandGroupPage() {
@@ -117,8 +122,8 @@ export default function ForelandGroupPage() {
           style={{ transform: `translateY(${scrollY * 0.3}px)` }}
         >
           <Image
-            src="/images/foreland-group-hero.jpg"
-            alt="Aerial render of Tipner West shipyard facility"
+            src="/images/foreland-group-hero-v46.jpg"
+            alt="Illustrative render of the proposed Tipner West shipyard, seen from the water"
             fill
             className="object-cover opacity-55 saturate-[1.15] scale-110"
             priority
@@ -134,7 +139,7 @@ export default function ForelandGroupPage() {
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-light text-white mb-6 leading-tight">
               Foreland Shipyard Group
             </h1>
-            <p className="text-lg text-muted leading-relaxed max-w-2xl">
+            <p className="text-lg text-white/90 leading-relaxed max-w-2xl">
               A proposal to establish a network of world-class shipyard facilities for the construction, refit and maintenance of high-performance sailing yachts and superyachts, where the market needs them most.
             </p>
           </div>
