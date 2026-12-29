@@ -11,6 +11,7 @@ const VALID_DOCS: Record<string, string> = {
   "use-of-proceeds": "use-of-proceeds.xlsx",
   "subscription-agreement": "subscription-agreement.pdf",
   "technical-plan": "technical-plan.png",
+  "technical-plan-option-b": "technical-plan-option-b.png",
 };
 
 function verifyToken(token: string): string | null {

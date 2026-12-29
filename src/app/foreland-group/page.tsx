@@ -15,6 +15,7 @@ const documents = [
   { id: "use-of-proceeds", title: "Use of Proceeds", description: "Breakdown of how investment capital will be allocated across the project.", ext: "xlsx" },
   { id: "subscription-agreement", title: "Subscription Agreement (Draft)", description: "Draft subscription agreement for prospective investors.", ext: "pdf" },
   { id: "technical-plan", title: "Tipner Technical Plan", description: "2D top-down site plan of the Tipner West superyacht refit facility, including pontoon spine, paint sheds, warehouses and yard boundaries.", ext: "png" },
+  { id: "technical-plan-option-b", title: "Tipner Technical Plan, Option B", description: "Site plan v46. The shipyard layout is unchanged, with a separate development of light industrial workshops for marine and associated trades.", ext: "png" },
 ];
 
 export default function ForelandGroupPage() {
